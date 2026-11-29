@@ -16,7 +16,7 @@ Flagsmith assigned **one independent queue episode** to an arm, using the multiv
 | Success rate | 30.3% | 84.3% |
 | Episodes delivering out of global order | 0 / 109 | 54 / 83 |
 
-The receiver accepted all **2,304** messages exactly once in this run. Both policies preserved each destination’s own message order. Flagsmith estimated **178.6% relative lift**, with a 95% credible interval from **+94.7% to +262.4%**. Its native sample-ratio check returned null for this configuration. The app reports the actual allocation counts. [Frozen protocol](evidence/protocol.md)
+The receiver accepted all **2,304** messages exactly once in this run. Both policies preserved each destination’s own message order. Flagsmith estimated **178.6% relative lift**, with a 95% credible interval from **+94.7% to +262.4%**. Its native sample-ratio check returned null for this configuration. The app reports actual allocation counts and a separate equal-weight scenario check. Ready-first improved three scenarios and tied three. Weighting all six equally gives 33.3% versus 83.3%, so the advantage persists after removing differences in the arms’ scenario mix. [Frozen protocol](evidence/protocol.md)
 
 We completed the experiment in the isolated Flagsmith environment and rolled out the keyed ready-first variant. Twenty new SDK identities subsequently received that value. For a service that requires global order, the replay recommends FIFO. The ordering switch on the public site explores that decision locally. [Rollout verification](evidence/rollout.json)
 

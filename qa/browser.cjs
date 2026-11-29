@@ -40,7 +40,7 @@ const fs = require('node:fs');
   await page.getByRole('radio',{name:'Per destination',exact:true}).check();
   assert.match(await page.locator('#contract-result').innerText(),/meets this contract/);
   await page.locator('#results').screenshot({path:out+'/results.png'});
-  await page.locator('#results summary').click();await page.locator('#breakdown').screenshot({path:out+'/breakdown.png'});
+  assert.match(await page.locator('#scenario-summary').innerText(), /improved 3 scenarios and tied 3/);await page.locator('#breakdown').screenshot({path:out+'/breakdown.png'});
   await page.locator('#theme').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.setViewportSize({width:390,height:844});await page.locator('#scenario').selectOption('long local pause');
   await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:out+'/mobile.png',fullPage:true});

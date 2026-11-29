@@ -79,3 +79,19 @@ function updateContract() {
 }
 document.querySelectorAll('input[name="contract"]').forEach(radio=>radio.addEventListener('change',updateContract));
 updateContract();
+
+const scenarios = Object.keys(notes);
+const scenarioRates = scenarios.map(scenario => arms.map(arm => {
+  const sample = rows.filter(row => row.scenario === scenario && row.arm === arm);
+  return sample.filter(row => row.success).length / sample.length;
+}));
+const improved = scenarioRates.filter(([control, ready]) => ready > control).length;
+const tied = scenarioRates.filter(([control, ready]) => ready === control).length;
+const equalWeighted = arms.map((_, index) =>
+  scenarioRates.reduce((sum, rates) => sum + rates[index], 0) / scenarios.length
+);
+el('scenario-summary').textContent =
+  'Ready-first improved ' + improved + ' scenarios and tied ' + tied +
+  '. Weighting all six scenarios equally gives ' + pct(equalWeighted[0]) +
+  ' for FIFO and ' + pct(equalWeighted[1]) +
+  ' for ready-first. This descriptive check complements the raw Flagsmith result above.';

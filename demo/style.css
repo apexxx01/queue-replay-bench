@@ -8,3 +8,5 @@ header,main,footer{max-width:1088px;margin:auto;padding:0 28px}header{height:66p
 
 .assignment{font-size:13px;color:var(--dim);padding:9px 20px 2px}.assignment code{font-family:var(--mono);font-weight:600;color:var(--blue)}
 .contract{margin:22px 0 12px;border:1px solid var(--edge);border-radius:6px;padding:10px 16px 13px;background:var(--panel)}.contract legend{font-weight:650;padding:0 5px}.contract label{display:inline-flex;gap:4px;align-items:center;margin:0 16px 8px 0}.contract input{accent-color:var(--blue)}.contract p{font-size:15px;font-weight:550}
+
+#scenario-summary{margin-top:10px;font-size:14px}
