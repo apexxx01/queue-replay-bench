@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./run-benchmark
+      - if: failure()
+        run: docker compose logs --tail=65 api
       - uses: actions/upload-artifact@v4
         with:
           name: fresh-native-evidence

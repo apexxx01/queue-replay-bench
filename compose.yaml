@@ -12,6 +12,13 @@ services:
       retries: 40
   api:
     image: docker.flagsmith.com/flagsmith/flagsmith:2.295.2
+    command: ["migrate-and-serve"]
+    healthcheck:
+      test: ["CMD", "flagsmith", "healthcheck", "tcp"]
+      start_period: 120s
+      interval: 3s
+      timeout: 6s
+      retries: 20
     depends_on:
       postgres:
         condition: service_healthy
