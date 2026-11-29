@@ -34,6 +34,11 @@ const fs = require('node:fs');
     const max=Number(await page.locator('#tick').getAttribute('max'));await go(max);
     assert.deepEqual(await page.locator('.count').allTextContents(),['12 / 12 accepted','12 / 12 accepted']);
   }
+  await page.getByRole('radio',{name:'Across all destinations'}).check();
+  assert.match(await page.locator('#contract-result').innerText(),/Keep global FIFO/);
+  await page.locator('.contract').screenshot({path:out+'/contract.png'});
+  await page.getByRole('radio',{name:'Per destination',exact:true}).check();
+  assert.match(await page.locator('#contract-result').innerText(),/meets this contract/);
   await page.locator('#results').screenshot({path:out+'/results.png'});
   await page.locator('#results summary').click();await page.locator('#breakdown').screenshot({path:out+'/breakdown.png'});
   await page.locator('#theme').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');

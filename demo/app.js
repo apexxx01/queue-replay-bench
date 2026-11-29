@@ -70,3 +70,12 @@ el('ordering').textContent='All destinations kept their own message order. Acros
 el('rollout').textContent='The local experiment was completed. Twenty fresh identities then received ready-first. All 2,304 messages in the trial were acknowledged once.';
 el('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';};
 selectScenario();
+
+function updateContract() {
+  const global = document.querySelector('input[name="contract"]:checked').value === 'global';
+  el('contract-result').textContent = global
+    ? 'Keep global FIFO. Ready-first changed cross-destination order in '+reordered+' of '+metric.variants.ready.n+' runs.'
+    : 'Ready-first meets this contract. Every receiver accepted its own four messages in order.';
+}
+document.querySelectorAll('input[name="contract"]').forEach(radio=>radio.addEventListener('change',updateContract));
+updateContract();

@@ -7,7 +7,7 @@
 <main id="main"><div class="intro"><div class="kicker">Webhook delivery &nbsp;/&nbsp; Flagsmith experiment</div>
 <h1>One receiver slows down.<br>Who else has to wait?</h1><p>Replay the same outage under two scheduling policies. Each trace comes from a real local HTTP run with scripted rate limits.</p></div>
 <section class="bench" aria-labelledby="replay-title"><div class="toolbar"><h2 id="replay-title">Delivery replay</h2><label for="scenario">Scenario <select id="scenario"></select></label></div>
-<div id="scenario-note"></div>
+<div id="scenario-note"></div><div class="assignment"><code>queue_policy</code> selects the scheduler once per run. Inspect its HTTP outcomes below.</div>
 <div id="lanes"></div>
 <div class="controls"><button id="play" class="primary">▶ Play replay</button><label for="tick">Tick <output id="tick-value"></output></label><input type="range" id="tick" min="0" step="1" aria-label="Replay tick"><button id="step" aria-label="Advance one tick">+1</button></div>
 <div class="legend"><span><i class="ok"></i>200 · accepted</span><span><i class="limited"></i>429 · throttled</span><span><i></i>No attempt</span><span>One attempt per logical tick</span></div>
@@ -15,6 +15,10 @@
 </section>
 <section id="results"><div class="kicker">Flagsmith Experimentation &nbsp;/&nbsp; archived result</div><h2>Which policy met the deadline?</h2><p>Success meant at least 10 of 12 messages acknowledged by tick 15. Each of the 192 queue runs received one assignment.</p>
 <div class="metrics" id="metrics"></div><p id="interval"></p>
+<fieldset class="contract"><legend>What ordering does your system require?</legend>
+<label><input type="radio" name="contract" value="local" checked> Per destination</label>
+<label><input type="radio" name="contract" value="global"> Across all destinations</label>
+<p id="contract-result" aria-live="polite"></p></fieldset>
 <div class="decision"><div><span class="kicker">Rollout decision</span><h3>Use ready-first for independent destinations.</h3><p id="rollout"></p></div><div><span class="kicker">Ordering trade-off</span><h3>Keep FIFO when global order matters.</h3><p id="ordering"></p></div></div>
 <details><summary>Break down results by scenario</summary><div class="scroll"><table><thead><tr><th>Scenario</th><th>Global FIFO</th><th>Ready-first</th></tr></thead><tbody id="breakdown"></tbody></table></div></details>
 <div class="links"><a href="evidence/flagsmith.json">Native result JSON ↗</a><a href="evidence/episodes.json">All HTTP receipts ↗</a><a href="evidence/rollout.json">Rollout receipt ↗</a><a href="evidence/protocol.md">Frozen protocol ↗</a></div>
