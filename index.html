@@ -9,6 +9,7 @@
 <section class="bench" aria-labelledby="replay-title"><div class="toolbar"><h2 id="replay-title">Delivery replay</h2><label for="scenario">Scenario <select id="scenario"></select></label></div>
 <div id="scenario-note"></div><div class="assignment"><code>queue_policy</code> selects the scheduler once per run. Inspect its HTTP outcomes below.</div>
 <div id="lanes"></div>
+<p id="deadline-status">Delivery target · 10 of 12 acknowledged by tick 15</p>
 <div class="controls"><button id="play" class="primary">▶ Play replay</button><label for="tick">Tick <output id="tick-value"></output></label><input type="range" id="tick" min="0" step="1" aria-label="Replay tick"><button id="step" aria-label="Advance one tick">+1</button></div>
 <div class="legend"><span><i class="ok"></i>200 · accepted</span><span><i class="limited"></i>429 · throttled</span><span><i></i>No attempt</span><span>One attempt per logical tick</span></div>
 <details id="ledger"><summary>Inspect HTTP receipts</summary><div class="scroll"><table><thead><tr><th>Tick</th><th>Policy</th><th>Destination</th><th>Message</th><th>HTTP</th></tr></thead><tbody id="receipt-body"></tbody></table></div></details>

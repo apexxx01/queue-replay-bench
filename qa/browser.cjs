@@ -21,6 +21,7 @@ const fs = require('node:fs');
   await go(0);
   for(let i=0;i<=20;i++){await go(i);await cropBench('tick-'+String(i).padStart(2,'0'));}
   await go(15);
+  assert.match(await page.locator('#deadline-status').innerText(), /Global FIFO 7\/12 · Ready-first 12\/12/);
   await page.locator('#ledger summary').click();
   assert(await page.locator('#receipt-body tr').count()>10);
   await page.locator('#ledger').scrollIntoViewIfNeeded();

@@ -39,6 +39,12 @@ function draw() {
     }).join('');
     return '<div class="lane" style="--ticks:'+(last+1)+'"><div class="lane-head"><h3>'+names[run.arm]+'<span class="lane-id">run '+String(run.episode).padStart(3,'0')+'</span></h3><span class="count">'+count+' / 12 accepted</span></div>'+lanes+'<div class="scale"><span>t0</span><span>t'+last+'</span></div></div>';
   }).join('');
+  const target = 'Delivery target · 10 of 12 acknowledged by tick 15';
+  const threshold = pair.map(run => {
+    const accepted = run.trace.filter(entry => entry.tick <= 15 && entry.status === 200).length;
+    return names[run.arm] + ' ' + accepted + '/12';
+  });
+  el('deadline-status').textContent = tick >= 15 ? target + ' · ' + threshold.join(' · ') : target;
   el('receipt-body').innerHTML = ledger.sort((a,b)=>a.tick-b.tick).map(e=>'<tr><td>'+e.tick+'</td><td>'+names[e.arm]+'</td><td>'+'ABC'[e.destination]+'</td><td>'+e.message+'</td><td>'+e.status+'</td></tr>').join('');
 }
 function selectScenario() {
