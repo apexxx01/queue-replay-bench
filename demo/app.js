@@ -73,6 +73,7 @@ selectScenario();
 
 function updateContract() {
   const global = document.querySelector('input[name="contract"]:checked').value === 'global';
+  el('recommendation').textContent = global ? 'Keep FIFO for a global order contract.' : 'Use ready-first for independent destinations.';
   el('contract-result').textContent = global
     ? 'Keep global FIFO. Ready-first changed cross-destination order in '+reordered+' of '+metric.variants.ready.n+' runs.'
     : 'Ready-first meets this contract. Every receiver accepted its own four messages in order.';
