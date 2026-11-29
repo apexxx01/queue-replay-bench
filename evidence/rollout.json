@@ -1,0 +1,30 @@
+{
+  "environment": "isolated local rehearsal",
+  "feature": "queue_policy",
+  "experiment_status": "completed",
+  "decision": "variant",
+  "variant": "ready",
+  "ended_at": "2026-11-29T07:25:14.580055+00:00",
+  "new_identity_evaluations": {
+    "0": "ready",
+    "1": "ready",
+    "2": "ready",
+    "3": "ready",
+    "4": "ready",
+    "5": "ready",
+    "6": "ready",
+    "7": "ready",
+    "8": "ready",
+    "9": "ready",
+    "10": "ready",
+    "11": "ready",
+    "12": "ready",
+    "13": "ready",
+    "14": "ready",
+    "15": "ready",
+    "16": "ready",
+    "17": "ready",
+    "18": "ready",
+    "19": "ready"
+  }
+}

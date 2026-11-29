@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+docker compose up -d --wait --wait-timeout 300
+docker compose exec -T -w /app -e PYTHONPATH=/app api python /bench/local_lab.py
+proof_dir=$(docker compose exec -T api cat /tmp/queue-bench-latest)
+mkdir -p ".artifacts/$(basename "$proof_dir")"
+docker compose cp "api:$proof_dir/." ".artifacts/$(basename "$proof_dir")/"
+printf 'Fresh evidence saved in .artifacts/%s/\n' "$(basename "$proof_dir")"

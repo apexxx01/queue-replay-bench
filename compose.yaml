@@ -1,0 +1,28 @@
+name: queue-replay-bench
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: flagsmith
+      POSTGRES_PASSWORD: disposable-local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d flagsmith"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+  api:
+    image: docker.flagsmith.com/flagsmith/flagsmith:2.295.2
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:disposable-local@postgres:5432/flagsmith
+      DJANGO_ALLOWED_HOSTS: 127.0.0.1,localhost
+      ENABLE_TELEMETRY: "false"
+      TASK_RUN_METHOD: SYNCHRONOUSLY
+      QUEUE_BENCH_DISPOSABLE: "1"
+      DJANGO_SECRET_KEY: local-only-queue-replay-test-fixture
+    volumes:
+      - ./bench:/bench:ro
+    ports:
+      - "127.0.0.1:18179:8000"
