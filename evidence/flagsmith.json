@@ -1,0 +1,52 @@
+{
+  "srm_p_value": null,
+  "metrics": [
+    {
+      "metric_id": 1,
+      "variants": {
+        "control": {
+          "n": 109,
+          "sum": 33.0,
+          "sum_squares": 33.0
+        },
+        "ready": {
+          "n": 83,
+          "sum": 70.0,
+          "sum_squares": 70.0
+        }
+      },
+      "inference": {
+        "ready": {
+          "lift": 1.7856882073749545,
+          "ci_low": 0.947122955001277,
+          "ci_high": 2.624253459748632,
+          "chance_to_win": 0.9999850126192931
+        }
+      },
+      "conversions_timeseries": {
+        "granularity": "hour",
+        "points": [
+          {
+            "bucket": "2026-11-29T07:00:00+00:00",
+            "converted_identities": {
+              "control": 33,
+              "ready": 70
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "exposures_timeseries": {
+    "granularity": "hour",
+    "points": [
+      {
+        "bucket": "2026-11-29T07:00:00+00:00",
+        "new_identities": {
+          "control": 109,
+          "ready": 83
+        }
+      }
+    ]
+  }
+}
